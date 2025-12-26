@@ -1,0 +1,11 @@
+# RocketMQ Configuration
+rocketmq:
+  namesrv:
+    addr: 192.168.71.14:9876
+  broker:
+    addr: 192.168.71.14:10911
+  topic: test-topic-1
+  consumer:
+    group: default-consumer-group
+  producer:
+    group: default-producer-group
