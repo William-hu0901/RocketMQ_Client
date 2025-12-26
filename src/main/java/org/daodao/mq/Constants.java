@@ -1,4 +1,4 @@
-package org.daodao;
+package org.daodao.mq;
 
 import org.yaml.snakeyaml.Yaml;
 

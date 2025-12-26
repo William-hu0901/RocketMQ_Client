@@ -51,10 +51,10 @@ Before running producer or consumer, make sure RocketMQ server is running:
 java -jar target/rocketmq-client-1.0.0.jar
 
 # Or run producer directly
-java -cp target/rocketmq-client-1.0.0.jar org.daodao.RocketMQProducerMain
+java -cp target/rocketmq-client-1.0.0.jar org.daodao.mq.RocketMQProducerMain
 
 # Run consumer (in separate terminal)
-java -cp target/rocketmq-client-1.0.0.jar org.daodao.RocketMQConsumerMain
+java -cp target/rocketmq-client-1.0.0.jar org.daodao.mq.RocketMQConsumerMain
 ```
 
 ## Project Structure

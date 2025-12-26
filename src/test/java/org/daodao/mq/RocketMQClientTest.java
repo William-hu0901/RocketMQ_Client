@@ -1,4 +1,4 @@
-package org.daodao;
+package org.daodao.mq;
 
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
