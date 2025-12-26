@@ -4,9 +4,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.client.exception.MQClientException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 @Slf4j
 public class RocketMQConsumerMain {
+
 
     public static void main(String[] args) {
         RocketMQConsumer consumer = null;

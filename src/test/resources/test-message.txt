@@ -1,0 +1,4 @@
+This is a test message file content for RocketMQ testing.
+It contains multiple lines to verify file-based message handling.
+Line 3: Testing file content reading functionality.
+Line 4: Final test line for the file.

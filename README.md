@@ -1,88 +1,113 @@
 # RocketMQ Client
 
-A Java client application for connecting to RocketMQ 5.2.0 server.
+A Java client for Apache RocketMQ 5.2.0 that demonstrates core messaging functionality.
 
-## Prerequisites
+## Features
 
-- Java 21
-- Maven 3.6+
-- RocketMQ 5.2.0 server running at localhost:9876 (NameServer) and localhost:10911 (Broker)
-
-## Configuration
-
-The application uses `application.properties` for configuration:
-
-```properties
-# RocketMQ Configuration
-rocketmq.namesrv.addr=localhost:9876
-rocketmq.broker.addr=localhost:10911
-rocketmq.topic=default-topic
-rocketmq.consumer.group=default-consumer-group
-rocketmq.producer.group=default-producer-group
-```
-
-## Dependencies
-
-This project uses the following dependencies:
-- RocketMQ Client 5.2.0
-- SLF4J 2.0.9
-- Logback 1.4.11
-- Lombok 1.18.30
-
-## Build
-
-```bash
-mvn clean package
-```
-
-## Usage
-
-### Starting RocketMQ Server
-
-Before running producer or consumer, make sure RocketMQ server is running:
-
-1. Start NameServer: `nohup sh mqnamesrv &`
-2. Start Broker: `nohup sh mqbroker -n localhost:9876 &`
-
-### Running the Application
-
-```bash
-# Run producer
-java -jar target/rocketmq-client-1.0.0.jar
-
-# Or run producer directly
-java -cp target/rocketmq-client-1.0.0.jar org.daodao.mq.RocketMQProducerMain
-
-# Run consumer (in separate terminal)
-java -cp target/rocketmq-client-1.0.0.jar org.daodao.mq.RocketMQConsumerMain
-```
+- Message publishing and consumption
+- Topic management
+- Delayed message support
+- Tag-based message filtering
+- YAML configuration support
 
 ## Project Structure
 
 ```
 src/
 ├── main/
-│   ├── java/
-│   │   └── org/daodao/
-│   │       ├── Constants.java         # Configuration constants loaded from application.properties
-│   │       ├── RocketMQProducer.java  # Message producer implementation
-│   │       ├── RocketMQConsumer.java  # Message consumer implementation
-│   │       ├── TopicManager.java      # Topic management utilities
-│   │       ├── RocketMQProducerMain.java # Main producer application class
-│   │       └── RocketMQConsumerMain.java # Main consumer application class
+│   ├── java/org/daodao/mq/
+│   │   ├── Constants.java          # Configuration constants
+│   │   ├── RocketMQProducer.java   # Producer implementation
+│   │   ├── RocketMQConsumer.java   # Consumer implementation
+│   │   ├── RocketMQProducerMain.java # Producer main class
+│   │   ├── RocketMQConsumerMain.java # Consumer main class
+│   │   └── TopicManager.java       # Topic management utilities
 │   └── resources/
-│       ├── application.properties     # Configuration file
-│       └── logback.xml               # Logging configuration
+│       ├── application.yml         # Configuration file
+│       └── logback.xml             # Logging configuration
 └── test/
-    └── java/
+    └── java/org/daodao/mq/
+        ├── RocketMQTest.java       # Core functionality tests
+        ├── RocketMQClientTest.java # Client configuration tests
+        ├── TestUtils.java          # Test utilities
+        └── TestSuite.java          # Test suite runner
 ```
 
-## Features
+## Configuration
 
-- Configurable via properties file (application.properties)
-- Automatic topic handling
-- Proper exception handling and logging
-- Resource cleanup and graceful shutdown
-- Support for both message production and consumption
-- Java 21 compatible
-- Comprehensive logging with logback
+The application uses `application.yml` for configuration:
+
+```yaml
+# RocketMQ Configuration
+rocketmq:
+  namesrv:
+    addr: 192.168.71.14:9876
+  broker:
+    addr: 192.168.71.14:10911
+  topic: test-topic-1
+  consumer:
+    group: default-consumer-group
+  producer:
+    group: default-producer-group
+```
+
+## Running the Application
+
+### Prerequisites
+- Java 21
+- Apache RocketMQ 5.2.0 server running
+
+### Build
+```bash
+mvn clean package
+```
+
+### Run Producer
+```bash
+java -cp target/rocketmq-client-1.0.0.jar org.daodao.mq.RocketMQProducerMain
+```
+
+### Run Consumer
+```bash
+java -cp target/rocketmq-client-1.0.0.jar org.daodao.mq.RocketMQConsumerMain
+```
+
+## Running Tests
+
+Execute all tests:
+```bash
+mvn test
+```
+
+Run the test suite:
+```bash
+mvn -Dtest=TestSuite test
+```
+
+## Test Coverage
+
+The project includes comprehensive tests for:
+
+- **Configuration Loading**: Tests that constants are loaded correctly from YAML configuration
+- **Producer Initialization**: Tests that producers can be initialized with proper configuration
+- **Message Creation**: Tests that messages can be properly created with correct encoding
+- **Utility Functions**: Tests for utility methods like unique topic and message generation
+
+## Key Components
+
+### Constants.java
+Loads configuration from application.yml and provides access to RocketMQ connection parameters.
+
+### RocketMQProducer.java
+Implements message publishing functionality with proper error handling and logging.
+
+### RocketMQConsumer.java
+Implements message consumption functionality with concurrent message processing.
+
+### Test Suite
+The test suite includes:
+- `RocketMQTest`: Core functionality tests
+- `RocketMQClientTest`: Configuration validation tests
+- `TestSuite`: Aggregates all tests
+
+All tests are designed to be repeatable and have minimal dependencies on external services.
