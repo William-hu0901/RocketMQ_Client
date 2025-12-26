@@ -1,14 +1,15 @@
 package org.daodao.mq;
 
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+@Slf4j
 public class RocketMQClientTest {
     
-    private static final Logger logger = LoggerFactory.getLogger(RocketMQClientTest.class);
     
     @Test
     public void testConstantsLoading() {
@@ -19,11 +20,11 @@ public class RocketMQClientTest {
         assertNotNull(Constants.CONSUMER_GROUP, "Consumer group should not be null");
         assertNotNull(Constants.PRODUCER_GROUP, "Producer group should not be null");
         
-        logger.info("Constants loaded successfully:");
-        logger.info("Name Server: {}", Constants.NAME_SERVER_ADDR);
-        logger.info("Broker: {}", Constants.BROKER_ADDR);
-        logger.info("Topic: {}", Constants.TOPIC);
-        logger.info("Consumer Group: {}", Constants.CONSUMER_GROUP);
-        logger.info("Producer Group: {}", Constants.PRODUCER_GROUP);
+        log.info("Constants loaded successfully:");
+        log.info("Name Server: {}", Constants.NAME_SERVER_ADDR);
+        log.info("Broker: {}", Constants.BROKER_ADDR);
+        log.info("Topic: {}", Constants.TOPIC);
+        log.info("Consumer Group: {}", Constants.CONSUMER_GROUP);
+        log.info("Producer Group: {}", Constants.PRODUCER_GROUP);
     }
 }

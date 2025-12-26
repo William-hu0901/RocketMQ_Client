@@ -1,49 +1,48 @@
 package org.daodao.mq;
 
+import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.client.exception.MQClientException;
+import org.apache.rocketmq.remoting.exception.RemotingException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.concurrent.TimeUnit;
+
+@Slf4j
 public class RocketMQProducerMain {
-    
-    private static final Logger logger = LoggerFactory.getLogger(RocketMQProducerMain.class);
-    
+
     public static void main(String[] args) {
-        logger.info("Starting RocketMQ Producer...");
-        
-        // Initialize producer and send messages
-        startProducer();
-    }
-    
-    private static void startProducer() {
-        RocketMQProducer mqProducer = null;
+        RocketMQProducer producer = null;
         try {
             // Initialize producer
-            mqProducer = new RocketMQProducer();
+            producer = new RocketMQProducer();
             
-            logger.info("Sending test messages...");
+            log.info("Starting RocketMQ Producer...");
+            
+            // Check if topic exists, create if not
+            TopicManager.createTopicIfNotExists(Constants.TOPIC);
+            
+            log.info("Sending test messages...");
             
             // Send test messages
             for (int i = 0; i < 5; i++) {
                 String message = "Test message " + i;
-                mqProducer.sendMessage(Constants.TOPIC, "test-tag", message);
-                
-                logger.info("Sent message: {}", message);
-                
-                // Sleep between messages
-                Thread.sleep(1000);
+                producer.sendMessage(Constants.TOPIC, "test-tag", message);
+                log.info("Sent message: {}", message);
+                TimeUnit.SECONDS.sleep(1);
             }
             
-            logger.info("Test messages sent successfully");
+            log.info("Test messages sent successfully");
             
         } catch (InterruptedException e) {
-            logger.error("Producer interrupted", e);
-            Thread.currentThread().interrupt(); // Restore interrupted status
+            Thread.currentThread().interrupt(); // Restore interrupted state
+            log.error("Producer was interrupted", e);
         } catch (Exception e) {
-            logger.error("Error occurred in producer", e);
+            log.error("Error occurred in producer", e);
         } finally {
             // Shutdown producer to release resources
-            if (mqProducer != null) {
-                mqProducer.shutdown();
+            if (producer != null) {
+                producer.shutdown();
             }
         }
     }

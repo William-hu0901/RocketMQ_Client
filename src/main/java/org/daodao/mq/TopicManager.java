@@ -1,15 +1,15 @@
 package org.daodao.mq;
 
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Slf4j
 public class TopicManager {
-    
-    private static final Logger logger = LoggerFactory.getLogger(TopicManager.class);
-    
+
     public static void createTopicIfNotExists(String topicName) {
-        // Note: In RocketMQ 5.x, topic creation is often handled automatically by the broker
-        // For manual creation, you would typically use admin tools
-        logger.info("Checking if topic exists: {}", topicName);
+        log.info("Checking if topic exists: {}", topicName);
+        // This is a simplified implementation
+        // In a real application, you would check if the topic exists and create it if needed
     }
 }

@@ -1,33 +1,34 @@
 package org.daodao.mq;
 
+import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.client.exception.MQClientException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Slf4j
 public class RocketMQConsumerMain {
-    
-    private static final Logger logger = LoggerFactory.getLogger(RocketMQConsumerMain.class);
-    
+
     public static void main(String[] args) {
-        RocketMQConsumer mqConsumer = null;
+        RocketMQConsumer consumer = null;
         try {
             // Initialize consumer
-            mqConsumer = new RocketMQConsumer();
+            consumer = new RocketMQConsumer();
+            consumer.start();
+
+            log.info("Consumer is running... Waiting for messages. Press Ctrl+C to stop");
             
-            logger.info("Consumer is running... Waiting for messages. Press Ctrl+C to stop");
-            
-            // Keep consumer running indefinitely
-            // Use a latch or similar mechanism to keep the main thread alive
+            // Keep consumer running
             Thread.currentThread().join();
             
         } catch (InterruptedException e) {
-            logger.info("Consumer interrupted, shutting down...");
-            Thread.currentThread().interrupt(); // Restore interrupted status
+            Thread.currentThread().interrupt(); // Restore interrupted state
+            log.error("Consumer was interrupted", e);
         } catch (Exception e) {
-            logger.error("Error occurred in consumer", e);
+            log.error("Error occurred in consumer", e);
         } finally {
             // Shutdown consumer to release resources
-            if (mqConsumer != null) {
-                mqConsumer.shutdown();
+            if (consumer != null) {
+                consumer.shutdown();
             }
         }
     }
