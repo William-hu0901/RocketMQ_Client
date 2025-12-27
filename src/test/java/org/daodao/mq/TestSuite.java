@@ -14,7 +14,9 @@ import org.slf4j.LoggerFactory;
 
 @Suite
 @SelectClasses({
-    RocketMQTest.class
+    RocketMQTest.class,
+    RocketMQClientTest.class,
+    RocketMQExtendedTest.class
 })
 @Slf4j
 public class TestSuite {
@@ -22,7 +24,9 @@ public class TestSuite {
     public static void main(String[] args) {
         log.info("Starting RocketMQ Test Suite");
         LauncherDiscoveryRequestBuilder requestBuilder = LauncherDiscoveryRequestBuilder.request()
-                    .selectors(DiscoverySelectors.selectClass(RocketMQTest.class));
+                    .selectors(DiscoverySelectors.selectClass(RocketMQTest.class), 
+                              DiscoverySelectors.selectClass(RocketMQClientTest.class),
+                              DiscoverySelectors.selectClass(RocketMQExtendedTest.class));
         
         Launcher launcher = LauncherFactory.create();
         

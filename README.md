@@ -29,6 +29,7 @@ src/
     └── java/org/daodao/mq/
         ├── RocketMQTest.java       # Core functionality tests
         ├── RocketMQClientTest.java # Client configuration tests
+        ├── RocketMQExtendedTest.java # Extended functionality tests
         ├── TestUtils.java          # Test utilities
         └── TestSuite.java          # Test suite runner
 ```
@@ -91,7 +92,17 @@ The project includes comprehensive tests for:
 - **Configuration Loading**: Tests that constants are loaded correctly from YAML configuration
 - **Producer Initialization**: Tests that producers can be initialized with proper configuration
 - **Message Creation**: Tests that messages can be properly created with correct encoding
+- **Message Sending**: Tests for sending messages with various content and properties
+- **Consumer Initialization**: Tests for consumer setup with configuration
+- **Message Properties**: Tests for adding and handling message properties
+- **Topic Validation**: Tests for validating topic naming conventions
 - **Utility Functions**: Tests for utility methods like unique topic and message generation
+- **File Content Handling**: Tests for reading and sending file-based message content
+- **Character Encoding**: Tests for handling messages with various character encodings
+- **Message Size Handling**: Tests for different message payload sizes
+- **Message Keys**: Tests for message routing with keys
+- **Producer Configuration**: Tests for timeout and retry configurations
+- **Delayed Messages**: Tests for delayed message functionality
 
 ## Key Components
 
@@ -107,7 +118,8 @@ Implements message consumption functionality with concurrent message processing.
 ### Test Suite
 The test suite includes:
 - `RocketMQTest`: Core functionality tests
-- `RocketMQClientTest`: Configuration validation tests
+- `RocketMQClientTest`: Client configuration and extended functionality tests
+- `RocketMQExtendedTest`: Extended functionality tests including message sizes, keys, delays, and configuration
 - `TestSuite`: Aggregates all tests
 
 All tests are designed to be repeatable and have minimal dependencies on external services.
